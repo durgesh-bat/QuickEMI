@@ -18,7 +18,7 @@
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
   overflow: hidden;
-  max-width: 760px;
+  max-width: 720px;
   width: 100%;
   color: #0f172a;
 }
@@ -51,30 +51,23 @@
   grid-template-columns: 1fr;
 }
 
-@container (min-width: 600px) {
+@container (min-width: 580px) {
   .emi-body {
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: 1.15fr 1fr;
   }
 }
 
 .emi-inputs {
-  padding: 20px 24px 24px;
+  padding: 22px 24px 24px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .emi-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.emi-field-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 6px;
 }
 
 .emi-label {
@@ -84,8 +77,9 @@
 }
 
 .emi-input-wrap {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: 100%;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   background: #f8fafc;
@@ -109,55 +103,63 @@
 }
 
 .emi-affix {
-  padding: 0 10px;
-  font-size: 0.8125rem;
+  padding: 0 12px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: #64748b;
   user-select: none;
 }
 
 .emi-input {
-  width: 112px;
+  width: 100%;
+  min-width: 0;
   border: 0;
   background: transparent;
-  padding: 7px 10px;
+  padding: 9px 12px;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  text-align: right;
   color: #0f172a;
   outline: none;
 }
 
+.emi-input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
 .emi-input.has-prefix {
   padding-left: 0;
-  width: 124px;
 }
 
 .emi-input.has-suffix {
-  padding-right: 4px;
-  width: 72px;
+  padding-right: 0;
 }
 
-.emi-tenure-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.emi-tenure-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.emi-tenure-input {
+  flex: 1;
 }
 
 .emi-unit-toggle {
   display: inline-flex;
+  align-items: center;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
-  padding: 2px;
+  padding: 3px;
   background: #f1f5f9;
 }
 
 .emi-unit-btn {
   border: 0;
   background: transparent;
-  padding: 5px 9px;
-  font-size: 0.75rem;
+  padding: 6px 11px;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #475569;
   border-radius: 6px;
@@ -176,21 +178,6 @@
   outline-offset: 1px;
 }
 
-.emi-range {
-  width: 100%;
-  margin: 2px 0 0;
-  accent-color: #0f766e;
-  cursor: pointer;
-}
-
-.emi-range-bounds {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.75rem;
-  color: #94a3b8;
-  font-variant-numeric: tabular-nums;
-}
-
 .emi-error {
   margin: 0;
   font-size: 0.75rem;
@@ -207,7 +194,7 @@
   gap: 20px;
 }
 
-@container (min-width: 600px) {
+@container (min-width: 580px) {
   .emi-summary {
     border-top: 0;
     border-left: 1px solid #f1f5f9;

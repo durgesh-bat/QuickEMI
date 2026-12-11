@@ -24,9 +24,6 @@ export interface EmiCalculatorProps {
   onResultChange?: (detail: EmiChangeDetail) => void;
 }
 
-const SLIDER_MAX_AMOUNT = 10_000_000;
-const SLIDER_MAX_RATE = 30;
-
 export function EmiCalculator({
   defaultAmount = 500_000,
   defaultRate = 8.5,
@@ -75,11 +72,6 @@ export function EmiCalculator({
   }, [onResultChange, result]);
 
   const currencySymbol = useMemo(() => getCurrencySymbol(currency), [currency]);
-  const maxTenureInUnit = tenureUnit === 'years' ? LIMITS.maxMonths / 12 : LIMITS.maxMonths;
-
-  const sliderAmount = clampNumber(amount, LIMITS.minAmount, SLIDER_MAX_AMOUNT, defaultAmount);
-  const sliderRate = clampNumber(rate, LIMITS.minRate, SLIDER_MAX_RATE, defaultRate);
-  const sliderTenure = clampNumber(tenure, 1, maxTenureInUnit, tenureUnit === 'years' ? 5 : 60);
 
   const handleUnitChange = (nextUnit: TenureUnit) => {
     if (nextUnit === tenureUnit) return;
@@ -115,39 +107,24 @@ export function EmiCalculator({
       <div className="emi-body">
         <div className="emi-inputs">
           <div className="emi-field">
-            <div className="emi-field-top">
-              <label className="emi-label" htmlFor={amountInputId}>
-                Loan Amount
-              </label>
-              <div className={`emi-input-wrap${errors.amount ? ' is-invalid' : ''}`}>
-                <span className="emi-affix" aria-hidden="true">
-                  {currencySymbol}
-                </span>
-                <input
-                  id={amountInputId}
-                  className="emi-input has-prefix"
-                  type="text"
-                  inputMode="decimal"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  aria-invalid={Boolean(errors.amount)}
-                  aria-describedby={errors.amount ? amountErrorId : undefined}
-                />
-              </div>
-            </div>
-            <input
-              className="emi-range"
-              type="range"
-              aria-label="Loan Amount Slider"
-              min={LIMITS.minAmount}
-              max={SLIDER_MAX_AMOUNT}
-              step={1000}
-              value={sliderAmount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
-            <div className="emi-range-bounds" aria-hidden="true">
-              <span>{formatCurrency(LIMITS.minAmount, currency)}</span>
-              <span>{formatCurrency(SLIDER_MAX_AMOUNT, currency)}</span>
+            <label className="emi-label" htmlFor={amountInputId}>
+              Loan Amount
+            </label>
+            <div className={`emi-input-wrap${errors.amount ? ' is-invalid' : ''}`}>
+              <span className="emi-affix" aria-hidden="true">
+                {currencySymbol}
+              </span>
+              <input
+                id={amountInputId}
+                className="emi-input has-prefix"
+                type="text"
+                inputMode="decimal"
+                placeholder="e.g. 500000"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                aria-invalid={Boolean(errors.amount)}
+                aria-describedby={errors.amount ? amountErrorId : undefined}
+              />
             </div>
             {errors.amount && (
               <p id={amountErrorId} className="emi-error" role="alert">
@@ -157,39 +134,24 @@ export function EmiCalculator({
           </div>
 
           <div className="emi-field">
-            <div className="emi-field-top">
-              <label className="emi-label" htmlFor={rateInputId}>
-                Interest Rate (p.a.)
-              </label>
-              <div className={`emi-input-wrap${errors.rate ? ' is-invalid' : ''}`}>
-                <input
-                  id={rateInputId}
-                  className="emi-input has-suffix"
-                  type="text"
-                  inputMode="decimal"
-                  value={rate}
-                  onChange={(e) => setRate(e.target.value)}
-                  aria-invalid={Boolean(errors.rate)}
-                  aria-describedby={errors.rate ? rateErrorId : undefined}
-                />
-                <span className="emi-affix" aria-hidden="true">
-                  %
-                </span>
-              </div>
-            </div>
-            <input
-              className="emi-range"
-              type="range"
-              aria-label="Interest Rate Slider"
-              min={LIMITS.minRate}
-              max={SLIDER_MAX_RATE}
-              step={0.1}
-              value={sliderRate}
-              onChange={(e) => setRate(e.target.value)}
-            />
-            <div className="emi-range-bounds" aria-hidden="true">
-              <span>{LIMITS.minRate}%</span>
-              <span>{SLIDER_MAX_RATE}%</span>
+            <label className="emi-label" htmlFor={rateInputId}>
+              Interest Rate (p.a.)
+            </label>
+            <div className={`emi-input-wrap${errors.rate ? ' is-invalid' : ''}`}>
+              <input
+                id={rateInputId}
+                className="emi-input has-suffix"
+                type="text"
+                inputMode="decimal"
+                placeholder="e.g. 8.5"
+                value={rate}
+                onChange={(e) => setRate(e.target.value)}
+                aria-invalid={Boolean(errors.rate)}
+                aria-describedby={errors.rate ? rateErrorId : undefined}
+              />
+              <span className="emi-affix" aria-hidden="true">
+                %
+              </span>
             </div>
             {errors.rate && (
               <p id={rateErrorId} className="emi-error" role="alert">
@@ -199,58 +161,41 @@ export function EmiCalculator({
           </div>
 
           <div className="emi-field">
-            <div className="emi-field-top">
-              <label className="emi-label" htmlFor={tenureInputId}>
-                Tenure
-              </label>
-              <div className="emi-tenure-controls">
-                <div className={`emi-input-wrap${errors.tenure ? ' is-invalid' : ''}`}>
-                  <input
-                    id={tenureInputId}
-                    className="emi-input has-suffix"
-                    type="text"
-                    inputMode="numeric"
-                    value={tenure}
-                    onChange={(e) => setTenure(e.target.value)}
-                    aria-invalid={Boolean(errors.tenure)}
-                    aria-describedby={errors.tenure ? tenureErrorId : undefined}
-                  />
-                </div>
-                <div className="emi-unit-toggle" role="group" aria-label="Tenure unit">
-                  <button
-                    type="button"
-                    className="emi-unit-btn"
-                    aria-pressed={tenureUnit === 'months'}
-                    onClick={() => handleUnitChange('months')}
-                  >
-                    Mo
-                  </button>
-                  <button
-                    type="button"
-                    className="emi-unit-btn"
-                    aria-pressed={tenureUnit === 'years'}
-                    onClick={() => handleUnitChange('years')}
-                  >
-                    Yr
-                  </button>
-                </div>
+            <label className="emi-label" htmlFor={tenureInputId}>
+              Tenure
+            </label>
+            <div className="emi-tenure-row">
+              <div className={`emi-input-wrap emi-tenure-input${errors.tenure ? ' is-invalid' : ''}`}>
+                <input
+                  id={tenureInputId}
+                  className="emi-input"
+                  type="text"
+                  inputMode="numeric"
+                  placeholder={tenureUnit === 'years' ? 'e.g. 5' : 'e.g. 60'}
+                  value={tenure}
+                  onChange={(e) => setTenure(e.target.value)}
+                  aria-invalid={Boolean(errors.tenure)}
+                  aria-describedby={errors.tenure ? tenureErrorId : undefined}
+                />
               </div>
-            </div>
-            <input
-              className="emi-range"
-              type="range"
-              aria-label="Tenure Slider"
-              min={1}
-              max={maxTenureInUnit}
-              step={1}
-              value={sliderTenure}
-              onChange={(e) => setTenure(e.target.value)}
-            />
-            <div className="emi-range-bounds" aria-hidden="true">
-              <span>1 {tenureUnit === 'years' ? 'yr' : 'mo'}</span>
-              <span>
-                {maxTenureInUnit} {tenureUnit === 'years' ? 'yrs' : 'mos'}
-              </span>
+              <div className="emi-unit-toggle" role="group" aria-label="Tenure unit">
+                <button
+                  type="button"
+                  className="emi-unit-btn"
+                  aria-pressed={tenureUnit === 'months'}
+                  onClick={() => handleUnitChange('months')}
+                >
+                  Mo
+                </button>
+                <button
+                  type="button"
+                  className="emi-unit-btn"
+                  aria-pressed={tenureUnit === 'years'}
+                  onClick={() => handleUnitChange('years')}
+                >
+                  Yr
+                </button>
+              </div>
             </div>
             {errors.tenure && (
               <p id={tenureErrorId} className="emi-error" role="alert">
@@ -311,10 +256,4 @@ export function EmiCalculator({
       </div>
     </section>
   );
-}
-
-function clampNumber(raw: string, min: number, max: number, fallback: number): number {
-  const num = Number(raw.trim());
-  if (!Number.isFinite(num)) return fallback;
-  return Math.min(max, Math.max(min, num));
 }
